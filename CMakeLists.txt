@@ -6,7 +6,9 @@ file(GLOB CPP_SOURCE_CODE "src/*.cpp")
 
 set(CMAKE_BUILD_TYPE Debug)
 
-add_executable(${PROJECT_NAME} ${C_SOURCE_CODE} ${CPP_SOURCE_CODE})
+add_executable(${PROJECT_NAME} ${C_SOURCE_CODE} ${CPP_SOURCE_CODE}
+        include/templedb_page.h
+        src/templedb_page.c)
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     target_compile_options(${PROJECT_NAME} PRIVATE -fsanitize=address -fno-omit-frame-pointer)
